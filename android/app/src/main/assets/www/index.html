@@ -131,7 +131,11 @@
       return;
     }
     // The notice names Android System WebView and Chrome; the iOS shell's WebKit is part of the OS and can't be updated that way.
+    // An iPhone or iPad browser is the same WebKit: Safari before 16 has no container query units, but cq-units.js fills
+    // them in from ResizeObserver there (the Apple WebView and the browser share it), so the Android notice would be wrong.
     if (window.__phoneboxIOS) return;
+    var iosBrowser = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+    if (iosBrowser && window.ResizeObserver) return;
     if (window.CSS && typeof CSS.supports === 'function' && CSS.supports('font-size', '1cqw')) return;
     // Closing it is remembered on the device, for this WebView version: where the WebView can't be updated (Android 5's
     // last is 95) the notice can't be acted on, so it must not come back on every start (#2107). A new version shows it

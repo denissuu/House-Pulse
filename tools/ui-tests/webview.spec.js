@@ -116,6 +116,26 @@ test('the iOS shell shows no Android WebView notice, even without container quer
   }
 });
 
+test('an iPad browser shows no Android WebView notice when Safari lacks container query units', async ({ browser }) => {
+  // iPadOS 15 Safari has no cqw; cq-units.js fills them in from ResizeObserver, and the Android wording would be wrong
+  const ctx = await browser.newContext({
+    userAgent: 'Mozilla/5.0 (iPad; CPU OS 15_8 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/15.6 Mobile/15E148 Safari/604.1',
+  });
+  try {
+    const ipad = await ctx.newPage();
+    await ipad.addInitScript(() => {
+      const orig = window.CSS && window.CSS.supports ? window.CSS.supports.bind(window.CSS) : () => false;
+      window.CSS = window.CSS || {};
+      window.CSS.supports = (prop, val) => (String(prop).includes('cqw') || String(val).includes('cqw')) ? false : orig(prop, val);
+    });
+    await ipad.goto('/panel/');
+    await ipad.waitForFunction(() => window.__pbUp);
+    await expect(ipad.locator('#webviewWarn')).toBeHidden();
+  } finally {
+    await ctx.close();
+  }
+});
+
 test('panel says the WebView is too old to run it, and keeps the notice up', async ({ browser }) => {
   // the version is the one in use: a phone maker's own WebView reports its own, whatever Google Play installed
   const ctx = await browser.newContext({ userAgent: 'Mozilla/5.0 (Linux; Android 5.0; GEM-701L) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/37.0.0.0 Safari/537.36' });
