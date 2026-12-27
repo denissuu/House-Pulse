@@ -1,0 +1,9 @@
+{
+  "phoneboxUrl": "http://127.0.0.1:8765",
+  "webhookKey": "",
+  "pollIntervalMs": 2000,
+  "presentMonPath": "",
+  "mangoHudDir": "",
+  "gamesFile": "games.json",
+  "statsFile": "stats.json"
+}

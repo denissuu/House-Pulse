@@ -1,0 +1,14 @@
+{
+  "name": "house-pulse-games-bridge",
+  "version": "0.1.0",
+  "private": true,
+  "description": "PresentMon/MangoHud FPS and manual game rules for the PhoneBox Games widget",
+  "type": "commonjs",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "start": "node index.js",
+    "once": "node index.js --once",
+    "test": "node --test"
+  },
+  "license": "MIT"
+}

@@ -82,10 +82,24 @@ export async function refreshAccess(api, headers) {
 }
 
 /**
+ * Registers the panel service worker (sw.js) so the installed panel still opens when the computer is offline.
+ * Only the browser panel runs this; the Android and iOS apps serve the panel from their own assets.
+ * The agent answers only over HTTPS (or localhost), which is also what service workers require.
+ */
+function registerServiceWorker() {
+  if (!('serviceWorker' in navigator) || !window.isSecureContext) return;
+  try {
+    const sw = new URL('./sw.js', import.meta.url);
+    navigator.serviceWorker.register(sw.href).catch(() => { /* not available on this browser: the panel works without it */ });
+  } catch (_) { /* ignore */ }
+}
+
+/**
  * Starts the browser panel's own parts: the pairing screen when this browser has no session, and the wake lock.
  * @param {{ api: string, headers: Record<string, string>, t: (key: string) => string }} env
  */
 export function startBrowserPanel({ api, headers, t }) {
+  registerServiceWorker();
   keepAwake();
   document.addEventListener('visibilitychange', keepAwake);
   // some browsers grant the lock only after a tap
