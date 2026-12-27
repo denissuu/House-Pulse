@@ -7,6 +7,9 @@ PhoneBox. Adăugăm peste el doar ce House Dashboard avea în plus.
 - Upstream: `git remote upstream` → <https://github.com/ersinkoc/phonebox>
 - Branch de lucru: `house-pulse`
 - Licență: MIT (păstrăm `LICENSE` și copyright-ul upstream)
+- **Decizie:** păstrăm numele și limba PhoneBox (engleză); **nu** facem rebrand acum.
+- **Decizie:** multi-PC simultan și portarea bridge-ului în agentul C# rămân pe TODO, nu se fac în această etapă.
+- **Mediu:** .NET 10 SDK instalat; `PhoneBox.Agent` se construiește, testele `PanelFilesTests`/`BrowserPanelTests` trec.
 
 ## De ce
 
@@ -41,27 +44,26 @@ Ce lipseste din PhoneBox și vine din House Dashboard:
 
 ### Faza 2 — tabletă + desktop polish
 
-- [ ] Manifest: `orientation: any`, verificat pe iPad (browser panel, upright + landscape) și Android tabletă.
-- [ ] Shell desktop opțional (Tauri peste `/panel/` sau instalare PWA), dacă browserul nu e suficient; agentul cu
-      tray rămâne clientul desktop principal.
-- [ ] Verificare offline: panelul se deschide din cache, arată starea „PC not connected”, revine la reconectare.
+- [x] Manifest: `orientation: any`.
+- [x] Tablet grid: PhoneBox are deja 12×6 pe telefon, rânduri extra pe tabletă (Settings › Display › More rows on a
+      tablet) și layout upright 6×12 / 12×6; păstrat neschimbat (default off, ca la upstream).
+- [x] Offline shell: service worker cache doar shell-ul panelului, navigare network-first cu fallback, `/api/` și
+      `/agent/` excluse; panelul afișează starea „PC not connected” și se reconectează prin mecanismul existent.
+- [ ] Verificare fizică pe iPad (browser panel, upright + landscape) și Android tabletă — necesită dispozitiv.
+- [ ] Shell desktop opțional (Tauri peste `/panel/` sau instalare PWA) — **opțional/amânat**: agentul cu tray rămâne
+      clientul desktop principal, iar PWA-ul se instalează din browser.
 
-### Faza 3 — identitate House Pulse
+### Faza 3 — identitate
 
-Rebrand vizibil fără a rupe compatibilitatea cu upstream și cu instalările existente:
+**Nu se face.** Păstrăm numele PhoneBox, interfața și engleza neschimbate. Nu redenumim namespace-ul C#, pachetul
+Android (`net.oxog.phonebox`) sau căile din `%APPDATA%\PhoneBox` / `~/.config/PhoneBox`.
 
-- [ ] string-urile vizibile din `www/` (EN + `locale-ro.js`), titlul, manifest, iconițele;
-- [ ] numele în settings/tray/instalatoare;
-- [ ] **nu** redenumim la început namespace-ul C#, pachetul Android (`net.oxog.phonebox`) sau căile din
-      `%APPDATA%\PhoneBox` / `~/.config/PhoneBox` — altfel se pierd config-ul, pair-urile și cheile; redesign-ul de
-      identitate internă se face doar cu migrare de config.
+### Faza 4 — TODO (nu se face momentan)
 
-### Faza 4 — funcțiile House Dashboard în agent / produs
-
-- [ ] mutarea bridge-ului de jocuri în monitor C# al agentului (opțional, după ce sidecar-ul e stabil);
-- [ ] agregator **multi-PC simultan** (serviciu separat sau extensie a agentului) — necesită design dedicat;
-- [ ] widget/vedere „House Pulse” minimală pentru ESP32, dacă rămâne cerință;
-- [ ] orice alte diferențe din `House-Dashboard` (`wake.mp4` fallback, aliasuri, etc.).
+- [ ] mutarea bridge-ului de jocuri în monitor C# al agentului;
+- [ ] agregator **multi-PC simultan** (serviciu separat sau extensie a agentului);
+- [ ] widget/vedere minimală pentru ESP32;
+- [ ] alte diferențe din `House-Dashboard` (`wake.mp4` fallback, aliasuri, etc.).
 
 ## Strategia de merge cu upstream
 
