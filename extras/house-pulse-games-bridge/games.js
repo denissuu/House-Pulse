@@ -19,7 +19,9 @@ function processStart(process) {
 }
 
 function normalizedExecutable(value) {
-  return path.basename(String(value || '')).toLowerCase().replace(/.exe$/, '');
+  // Accept both separators: a rule written on Windows (or a snapshot copied from one) still matches on Linux.
+  const name = String(value || '').split(/[\\/]/).pop();
+  return name.toLowerCase().replace(/\.exe$/, '');
 }
 
 function executableName(process) {
