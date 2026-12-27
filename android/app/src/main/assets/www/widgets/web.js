@@ -716,9 +716,10 @@ W.stocks = {
       measurer.remove();
       const font = parseFloat(cs.fontSize) || 13;
       const gap = parseFloat(cs.columnGap) || 8;
+      const rowPad = (parseFloat(cs.paddingLeft) || 0) + (parseFloat(cs.paddingRight) || 0);
       const fixed = (narrow ? gap * 2 : gap * 3) + first.children[2].offsetWidth
         + (narrow ? 0 : first.children[3].offsetWidth) + pricePx; // pct, change and price keep their room
-      const cap = Math.max(list.clientWidth - fixed - 4, font * 2); // never below today's ~2-character fallback
+      const cap = Math.max(list.clientWidth - rowPad - fixed - 4, font * 2); // never below today's ~2-character fallback
       const nameCol = Math.min(Math.max(namePx + 2, Math.min(trackDefault || font * 3.6, cap)), cap);
       list.style.setProperty('--fx-name', `${Math.max(0, Math.round(nameCol))}px`);
     };

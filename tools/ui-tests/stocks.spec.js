@@ -21,6 +21,9 @@ test('the stock watchlist and charts render and refresh', async ({ page }) => {
   await expect(charts.locator('.sc-pct').first()).toHaveText('+0.51%');
   await expect(charts.locator('.sc-pct').first()).toHaveCSS('color', 'rgb(34, 197, 94)');
   await expect(page.locator('.fx-list')).toContainText('Shanghai Composite');
+  // the list mode has the same card padding as exchange and crypto, so the title and rows are not clipped at the edge
+  await expect(page.locator('.w-stocks:has(.fx-list)')).toHaveCSS('padding-left', '12px');
+  await expect(page.locator('.w-stocks:has(.fx-list)')).toHaveCSS('padding-top', '9px');
   await expect(page.locator('.fx-list')).toContainText('TENCENT');
   await expect(page.locator('.fx-list')).not.toContainText('腾讯控股');
   await expect(page.locator('.fx-list .fx-v').first()).toHaveText('3,375.21');
