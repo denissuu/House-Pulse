@@ -2,3 +2,6 @@ config.json
 games.json
 stats.json
 stats.json.tmp
+
+bridge.log
+bridge.err

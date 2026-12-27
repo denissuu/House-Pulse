@@ -77,7 +77,7 @@ To leave outputs out of the audio widgets' lists, untick them in **Settings › 
 
 ## Pages & templates
 
-Every page is a 12 × 6 grid. Start a page from one of the 36 templates (or from scratch) and change anything.
+Every page is a 12 × 6 grid. Start a page from one of the 40 templates (or from scratch) and change anything.
 
 | | |
 |---|---|
