@@ -1819,7 +1819,7 @@ function applyShortcutIcon(b, icon, id, rev, cover, upload) {
   }, cover);
 }
 
-// Both output buttons and shortcut keys may stay mounted across an outage. Retry only interrupted
+// Device pictures and shortcut keys may stay mounted across an outage. Retry only interrupted
 // requests after settings arrive, leaving the label or built-in icon in place until the image loads.
 export function loadPanelPicture(b, url, show, cover = false) {
   const request = appliedConfigRequest;
@@ -6302,7 +6302,12 @@ export function applyDisplay() {
   fitApproval();
   applyToastLook(d);
   applyPageSwipe();
-  if (langChanged) { buildLayout(); renderApproval(); }
+  if (langChanged) {
+    // Clear layoutKey so widgets that render their text once rebuild with the new translation overrides (#2578).
+    if (textChanged) layoutKey = '';
+    buildLayout();
+    renderApproval();
+  }
   ringSettle(); // the ring switched on or off, or reduced motion changed under it
   setActive(); // and pages that just became (or stopped being) neighbours catch up
   renderRulesBtn();
@@ -6368,7 +6373,7 @@ export async function loadConfig() {
       watchOtherPcs(); // Settings › Display › Show prompts waiting on my other computers
       loadWeather();
     }
-    document.querySelectorAll('#pager .key, #pager .k-mini, #pager .deck-chooser .deck-button, .folder-panel .key').forEach(b => b._panelPictureAttempt?.retry?.());
+    document.querySelectorAll('#pager .key, #pager .k-mini, #pager .deck-chooser .deck-button, #pager .bt-picture, .folder-panel .key').forEach(b => b._panelPictureAttempt?.retry?.());
   } catch (_) {}
 }
 
@@ -6384,10 +6389,25 @@ export async function loadCalendar() {
   } catch (_) {}
 }
 
+let quotaReads = 0; // answers of the refresh button; one that was asked for before the last of them is older
 export async function loadQuotas() {
+  const mine = quotaReads;
   // marked as the panel's: the agent reads Claude for what the panel shows, not because the panel asks (the settings page
   // and scripts ask unmarked)
-  try { D.quotas = await api('/quotas?panel=1'); emit('quotas'); } catch (_) {}
+  try {
+    const quotas = await api('/quotas?panel=1');
+    if (mine !== quotaReads) return;
+    D.quotas = quotas;
+    emit('quotas');
+  } catch (_) {}
+}
+/** The refresh button on a Claude card: the agent looks at the sign-in and the usage now. The card keeps what it shows on a failure. */
+export async function refreshQuotas() {
+  try {
+    const quotas = await api('/quotas/refresh', 'POST', 25_000);
+    quotaReads++;
+    D.quotas = quotas;
+  } catch (_) {}
 }
 
 let llamaSwapEpoch = 0;

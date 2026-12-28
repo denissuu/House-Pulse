@@ -161,7 +161,7 @@ device, and a device battery that is low is still the one named when both are lo
 | **Computer** | **Rules** (which hold, pause) · **Battery care** · On air (microphone / camera / OBS) · OBS Studio (live, recording, scenes) · **Dictation** (speak on the phone, typed on the PC; the app asks for the microphone on first use. With **Show a text field and keys**, type with the phone's keyboard too, with Enter, Backspace, Esc, Tab, the arrows and Ctrl / Alt / Shift for the next key) · **App console** (Windows: keys and a dial for the app in front, set per app in Settings › General; use the focused app's process name from Task Manager's Details tab; packaged Store apps can all show up as `ApplicationFrameHost` and terminal tabs as `WindowsTerminal`, so a profile for those names covers all of them. Every combo is held for 40 ms, which a game polling the keyboard needs to see it; if a game still ignores the keys, turn on **Game mode: send hardware scan codes** there. A game running as administrator blocks input from a normal program (Windows UIPI), so PhoneBox has to run as administrator too for its keys to reach it) · **Numpad** (the 17 keys of a PC keypad for the app in front: spreadsheets, calculators, games with keypad bindings. Off until **Send keypad keys to the computer** is checked in the widget's settings; one tap is one press, nothing is held down or repeated. Alt codes (Alt held on the computer's keyboard, the digits tapped here) don't work: the held Alt key repeats between the taps, which ends the code. Windows, Linux with `xdotool` or `wtype` (ydotool has no keypad keys) and macOS, which has no Num Lock key) · **Steam library** (installed games with covers, most recently played first; starting a game only when the widget allows it) · **Computer time** (Windows: time per app today and over the last 7 days, off until you [turn it on](#computer-time)) · Device batteries (headphones, mice, keyboards) · Docker / Podman (containers, start / stop) · Metric tile (**Show the model and more sensors**, off by default: a CPU or GPU tile names the model in its label and shows temperature and power below it, the GPU tile also the fan, memory and clock; a power with "≈" is an estimate from the load and the power limit, for a card that reports no power itself; the **Disk used** metric shows one drive's used share and used / total GB, the system drive unless **Drive** picks another) · Gauge · Chart (both with Disk too; **Hide widget title**, off by default, hides the chart's header row — including ping/loss on a network chart and battery state on a computer battery chart) · **CPU details** · GPU details · Memory & disks · Top processes · Processes (**Group by app**, off by default: one row per app with its processes summed, by the outermost `.app` on macOS and the product name or program folder on Windows, Linux unchanged; ending stays per process from the sheet. Known limit: the WebView2 hosts (`msedgewebview2.exe`) that many apps use to show web pages all fold into one "Microsoft Edge WebView2" row instead of the app that started them) · Now playing · Radio · Volume · **Spectrum bars** (Windows, and Linux with Show sound levels on Linux (PipeWire): a live spectrum of what the PC is playing, like the classic LED bar visualizers) · Shortcut grid · Big button (optionally filled with the shortcut's uploaded picture) · **Command** (PowerShell / bash / zsh output, refreshed every N seconds) · **Trackpad** (control PC cursor, tap to click, hold to drag, scroll) |
 | **AI & code** | AI quotas · Quota ring · AI sessions (Claude Code, Codex, Cursor, OpenCode, Antigravity, Pi, Gentle Shell, zcode, MiniMax Code, Command Code, Hermes, Cline, Kiro; side by side, or with its **Layout** option set to List, one per row with room for the whole title) · GitHub (with optional review-inbox counters and a Layout choice: Lists / Counters / Counters+lists; the Needs me counter's unanswered-threads part covers the 8 most recently updated open PRs with up to 10 review threads each, while the changes-requested part is an exact global search) · **GitHub stars** (the star counts of public repositories you list, with the change since yesterday and over a week; see [below](#github-stars)) · **Gitea** (the pull requests of your own Gitea server: the ones waiting for your review, your own with their CI state, and the unread notifications; read-only; see [below](#gitea) and [GITEA.md](GITEA.md)) · **llama-swap** (a local LLM router's live state: loaded models, the requests in flight, today's tokens) |
 | **Personal** | **Agenda** (Google / Outlook / iCloud calendars, or on macOS the Calendar app's own) · Note (edit it from the phone) · Checklist (resets daily; ✎ in its header adds, renames and removes items from the phone, for every phone) · Counter · Breathe · Quote · Title · Phone battery (with the time left, or until it is full, worked out from the last hour) · **Apps (this device)** (the apps installed on the phone or tablet that runs the panel, with search, or only the ones named in **Apps to show**; tap one to open it, hold one for its App info; **Notification badges** adds a dot or the count of waiting notifications, once its switch on the phone is on; phone app only) · **Computers** (switch between paired computers) · **Photo frame** (a slideshow from a photo folder on the PC or an Immich album) |
-| **Web & data** | **Custom HTML** (your own widget, sandboxed, or a web page by its address on Android 7 or later) · **Home Assistant** (entities with their own name and icon, tap to switch) · **Home Assistant dashboard** (a dashboard as it is, see [HOME-ASSISTANT.md](HOME-ASSISTANT.md)) · **Pushed value** · **Notifications** (both fed by [webhooks](#webhooks)) · **MQTT** (the connection's state, the values of your subscriptions and, if you allow it, buttons, toggles and sliders for your actions; see [MQTT.md](MQTT.md#the-widget)) · **Bambu Lab printer** (the print's progress, the time left and when it will be done, the layer, the temperatures and the printer's camera of your Bambu Lab printers; see [below](#bambu-lab-printers) and [BAMBU.md](BAMBU.md)) · **Klipper printer** (Klipper printers with Moonraker, such as the Snapmaker U1: the progress, the time left and when it will be done, the layer, each tool head's filament and the temperatures; see [below](#klipper-printers) and [KLIPPER.md](KLIPPER.md)) · **OctoPrint printer** (printers run by OctoPrint, such as OctoPi: the progress, the time left and when it will be done, the file and the temperatures; see [below](#octoprint-printers) and [OCTOPRINT.md](OCTOPRINT.md)) · **NAS** (a TrueNAS or Unraid server, read-only: its uptime and whether its pools are healthy, each pool's space, its alerts, or its disks' temperatures; for TrueNAS also its CPU, memory and network and each pool's last scrub, for Unraid its array, parity check and Docker containers; see [below](#truenas-and-unraid) and [TRUENAS.md](TRUENAS.md)) · **Website status** (whether your websites are up, from a plain HTTP check the computer makes; it can hide itself while every site is up; see [below](#website-status) and [WEBSITES.md](WEBSITES.md)) · **Internet box** (your internet provider's box, read-only: the connection, the connected devices, the Ethernet ports, the Wi-Fi, its temperatures or its history; for now the Freebox of Free, France; see [below](#internet-box-freebox) and [FREEBOX.md](FREEBOX.md)) · **Lights** (Elgato lights such as a Key Light: on or off, brightness and color temperature, with a switch and sliders if you allow it; see [below](#lights-elgato)) · **Jellyfin** (what is playing on your Jellyfin server, what you can continue watching and what was added last, with posters; see [below](#jellyfin) and [JELLYFIN.md](JELLYFIN.md)) · **Mail** (unread counts of your IMAP accounts, counts only; see [below](#mail) and [MAIL.md](MAIL.md)) · **Task board** (your Trello cards or [Microsoft To Do tasks](MICROSOFT-TODO.md) by due date, or the task lists of your GitHub issues; read-only, but for GitHub tasks if you allow ticking them; see [below](#task-board-trello), [TRELLO.md](TRELLO.md) and [GITHUB-TASKS.md](GITHUB-TASKS.md)) · **News feeds** (RSS and Atom feeds with categories, OPML/bulk import, and category filtering; with its "Open articles on the PC" option, a tap opens the article on the PC) · Hacker News · Exchange rates (ECB, with optional CBR rates for RUB, BCRA rates for ARS and Colombian TRM rates for COP) · Crypto prices · Image / webcam · **Camera** (a live picture from an IP camera over RTSP, pulled by ffmpeg on the PC) |
+| **Web & data** | **Custom HTML** (your own widget, sandboxed, or a web page by its address on Android 7 or later) · **Home Assistant** (entities with their own name and icon, tap to switch) · **Home Assistant dashboard** (a dashboard as it is, see [HOME-ASSISTANT.md](HOME-ASSISTANT.md)) · **Pushed value** · **Notifications** (both fed by [webhooks](#webhooks)) · **MQTT** (the connection's state, the values of your subscriptions and, if you allow it, buttons, toggles and sliders for your actions; see [MQTT.md](MQTT.md#the-widget)) · **Bambu Lab printer** (the print's progress, the time left and when it will be done, the layer, the temperatures and the printer's camera of your Bambu Lab printers; see [below](#bambu-lab-printers) and [BAMBU.md](BAMBU.md)) · **Klipper printer** (Klipper printers with Moonraker, such as the Snapmaker U1: the progress, the time left and when it will be done, the layer, each tool head's filament and the temperatures; see [below](#klipper-printers) and [KLIPPER.md](KLIPPER.md)) · **OctoPrint printer** (printers run by OctoPrint, such as OctoPi: the progress, the time left and when it will be done, the file and the temperatures; see [below](#octoprint-printers) and [OCTOPRINT.md](OCTOPRINT.md)) · **NAS** (a TrueNAS, Unraid or Proxmox VE server, read-only: its uptime and whether its pools are healthy, each pool's space, its alerts, or its disks' temperatures; for TrueNAS also its CPU, memory and network and each pool's last scrub, for Unraid its array, parity check and Docker containers, for Proxmox VE its nodes, storages, virtual machines and containers; see [below](#truenas-unraid-and-proxmox-ve) and [TRUENAS.md](TRUENAS.md)) · **Website status** (whether your websites are up, from a plain HTTP check the computer makes; it can hide itself while every site is up; see [below](#website-status) and [WEBSITES.md](WEBSITES.md)) · **Internet box** (your internet provider's box, read-only: the connection, the connected devices, the Ethernet ports, the Wi-Fi, its temperatures or its history; for now the Freebox of Free, France; see [below](#internet-box-freebox) and [FREEBOX.md](FREEBOX.md)) · **Lights** (Elgato lights such as a Key Light: on or off, brightness and color temperature, with a switch and sliders if you allow it; see [below](#lights-elgato)) · **Jellyfin** (what is playing on your Jellyfin server, what you can continue watching and what was added last, with posters; see [below](#jellyfin) and [JELLYFIN.md](JELLYFIN.md)) · **Mail** (unread counts of your IMAP accounts, counts only; see [below](#mail) and [MAIL.md](MAIL.md)) · **Task board** (your Trello cards or [Microsoft To Do tasks](MICROSOFT-TODO.md) by due date, or the task lists of your GitHub issues; read-only by default, with optional task completion for GitHub and Microsoft To Do; see [below](#task-board-trello), [TRELLO.md](TRELLO.md) and [GITHUB-TASKS.md](GITHUB-TASKS.md)) · **News feeds** (RSS and Atom feeds with categories, OPML/bulk import, and category filtering; with its "Open articles on the PC" option, a tap opens the article on the PC) · Hacker News · Exchange rates (ECB, with optional CBR rates for RUB, BCRA rates for ARS and Colombian TRM rates for COP) · Crypto prices · Image / webcam · **Camera** (a live picture from an IP camera over RTSP, pulled by ffmpeg on the PC) |
 
 **Weather while travelling (Android).** On the phone, open **Wi-Fi connection**, turn on **Follow this phone for weather**
 and allow approximate location. While the panel is open and uses weather, it checks on resume and at each
@@ -436,7 +436,11 @@ stay the same. Active hours are off by default.
 
 **Claude quotas** need the sign-in of the Claude Code command-line tool (run `claude` and sign in). The Claude Desktop
 app keeps its own sign-in to itself, so with only the desktop app the widget shows the plan and says so; its sessions
-still show up in the Sessions widget.
+still show up in the Sessions widget. A Claude card whose numbers are more than 5 minutes old, or that shows an error, has a
+**↻**: a tap reads the sign-in and the usage again now. It never asks Anthropic sooner than the waits under
+[Claude quota](#security--privacy) allow, and it does not renew the sign-in. When the card says to sign in to the
+Claude Code CLI again, the sign-in itself has ended: run `claude` and sign in. For an account
+with a folder of its own, run it with `CLAUDE_CONFIG_DIR` set to that folder.
 
 **Grok quotas** need the Grok CLI sign-in (`grok login`). PhoneBox reads `~/.grok/auth.json`
 (`GROK_HOME` overrides that folder) only while an enabled page shows Grok quotas (a Quotas, CodexBar or Quota ring
@@ -741,7 +745,7 @@ IP address and an API key from OctoPrint › Settings › Application Keys in **
 a widget shows it, and only reads. It draws the same card as the Klipper printer widget. More in
 [OCTOPRINT.md](OCTOPRINT.md).
 
-### TrueNAS and Unraid
+### TrueNAS, Unraid and Proxmox VE
 
 The **NAS** widget reads a TrueNAS server (25.04 or later) through its API, with the key of a read-only user.
 Create the user in TrueNAS with the built-in group `truenas_readonly_administrators` and an API key for it, then enter
@@ -759,10 +763,18 @@ address, its HTTPS port and the key (no user), and press **Test** twice as for T
 sends one query a minute while a widget shows the server, holding only what the shown views need, and never wakes a
 disk. More in [TRUENAS.md](TRUENAS.md#unraid).
 
+It also reads a Proxmox VE server or a whole cluster, with an API token of the **PVEAuditor** role: add it with the type
+**Proxmox VE**, the IP address of one node, port 8006 and the whole token (`user@realm!name=secret`, no user), and press
+**Test** twice. **Show** offers the overview (the nodes, CPU, memory and space), the storages, and the virtual machines
+and containers with their names. The agent sends one request every 30 seconds while a widget shows the server. More in
+[TRUENAS.md](TRUENAS.md#proxmox-ve).
+
 ### Task board (Trello)
 
 Trello is the default source. For [Microsoft To Do](MICROSOFT-TODO.md), change **Source** on the same widget.
 Choose all open tasks, tasks due today, important, planned or completed tasks.
+To tick off open tasks, enable **Allow paired panels to complete tasks** before connecting Microsoft To Do
+in desktop Settings. Leave it off for read-only access.
 
 The **Task board** widget lists the open Trello cards assigned to you by due date, overdue ones in red, with their board,
 list and labels. Paste a Trello API key and a read-only token in **Settings › General › Trello**: the agent reads the
@@ -776,6 +788,10 @@ due date, with their key, status and priority. Enter your site, your account's e
 Jira**: the agent reads them every 5 minutes, only while such a widget is on an enabled page, and never changes anything in
 Jira. With **Open issues on the PC** on (off by default), a tap opens the issue in the computer's browser. More in
 [JIRA.md](JIRA.md).
+
+With its **Source** option set to **Linear**, the widget does the same for the Linear issues that are assigned to you and not
+done. Enter a personal API key in **Settings › General › Linear**; one that can only read is enough. More in
+[LINEAR.md](LINEAR.md).
 
 With its **Source** option set to **GitHub**, the widget shows the task lists (`- [ ]`) of your open GitHub issues that carry a
 label (`phonebox` unless you change it) in the repositories you list. Swipe its title bar, or tap ‹ and ›, for the next
@@ -828,15 +844,44 @@ rates, the connection in detail, the connected devices and what each uses, the E
 history. For now it reads a Freebox (Free, France). Turn it on and connect it in **Settings › Connections › Internet box**;
 the box asks once, on its own front, to accept PhoneBox. More in [FREEBOX.md](FREEBOX.md).
 
-### Lights (Elgato)
+### Lights (Elgato, Philips Hue, OpenRGB)
 
 The **Lights** widget shows Elgato lights on your network, such as a Key Light: whether each one is on, its brightness and
 its color temperature. In **Settings › Connections › Lights**, press **Add a light**, enter its IP address (your router lists
-it; the port is 9123), press **Test**, turn on **Read Elgato lights** and save, then add the widget. With **Light name** empty
+it; the port is 9123), press **Test**, turn on **Read Elgato, Hue & OpenRGB lights** and save, then add the widget. With **Light name** empty
 it shows every light, otherwise the ones with that name. The agent asks a light only while a widget shows it.
 
 The widget only shows the lights until you turn on its **Allow controlling the lights from the phone** option. Then it has a
 switch and two sliders for each light. The phone never gets a light's address.
+
+For **Philips Hue**, enter the IP address of the bridge in the same card, press the round button on the bridge, then press
+**Connect the bridge** within 30 seconds. The widget then also shows the lights of the bridge, by the names they have in the
+Hue app: a white lamp has its own range of color temperatures, and a lamp that shows a color has none until it is white
+again. A lamp whose wall switch is off can still look on, since the bridge keeps its last state. One bridge can be connected.
+
+How the bridge is trusted: when you connect it, PhoneBox reads its certificate and keeps the certificate's fingerprint with
+the key. From then on the key goes only to that certificate, so another device at the same address never gets it. If the
+certificate changes, for example after a reset of the bridge, the widget says so and you connect the bridge again. The key is in `config.json.hue-bridge.json`
+next to your settings, readable by your user only; it is never shown and never sent to the phone. **Forget this bridge**
+deletes it here; the bridge itself keeps PhoneBox in its own list of apps. A **Connect** that fails after the press of the
+button, or connecting another bridge, can leave an entry there too; you can remove them in the Hue app.
+
+Color lamps, and RGB devices of OpenRGB (below) with a Direct, Custom or Static mode, also have a row of **colors** when the
+control option is on: a tap gives the whole light that color and switches it on. **White** on a Hue lamp that has its own white
+uses that one, at 4000 K. A light that shows any other color has no mark in the row.
+
+For the **RGB devices of this computer** (keyboard, memory, fans...), PhoneBox uses [OpenRGB](https://openrgb.org) 0.9 or newer:
+start its SDK server (**SDK Server** tab), then turn on **Read OpenRGB on this computer** in the same card. The port is 6742
+unless you changed it in OpenRGB. PhoneBox connects to this computer only, and only while an enabled page shows a Lights
+widget. Each device is a light with the name it has in OpenRGB.
+
+- **Off** makes the device dark: black in its Direct, Custom or Static mode, or its own Off mode when it has none of them.
+  **On** brings back the mode and the colors it had. They are kept in memory, so after a restart of PhoneBox, or for a device
+  that was dark already, the row says that it can't be switched on; choose a color, load a profile or set it in OpenRGB.
+- **Profiles**: a widget with the control option on and **Light name** empty also has a button for each profile you saved in
+  OpenRGB. A profile sets every device it was saved with.
+- What the widget shows is what OpenRGB has set. Most devices can't be asked, so one that was set by another program can
+  look different. Some devices keep a mode in their own memory; for them a switch from the phone lasts after a restart too.
 
 ### Jellyfin
 
@@ -979,7 +1024,8 @@ words typing themselves in), **Sing** (one big line, each word filling with ligh
 row filling the width), **Flash** (one word at a time), **Neon** (glowing tubes), **Vinyl** (a record turning, the words beside it)
 and **Scroll** (the whole song gliding, the sung line in focus, the cover softly behind it). The cover's colours tint the
 look, the words light one after the other (LRCLIB times lines, not words, so the time of each word is an estimate from its
-length), and any script works, including right-to-left lines. The looks use system fonts and move a lot, so they need the
+length; your own `.lrc` file can carry the real times, as in `[00:12.00]<00:12.00>One <00:12.40>more <00:12.90>time`, and a line
+whose word times don't fit it is estimated), and any script works, including right-to-left lines. The looks use system fonts and move a lot, so they need the
 phone's graphics chip: with **Reduced motion**, the **e-ink** theme, **Graphics: Safe**, or a phone with no hardware
 acceleration, the widget shows the list instead, whatever the option says. LRCLIB stays credited in the corner. Untimed lyrics
 and players with no position are a page, as before. The looks are adapted from [backlit](https://github.com/VedSoni-dev/backlit) (MIT).
@@ -1044,7 +1090,7 @@ section.
   macro's `page:` step takes a page id, its number (1 = first), `next` or `prev`, like `POST /api/goto/{page}`. A page id
   or number switches without a countdown and without waiting for you to stop touching the panel, but still waits while
   page switching is paused or a sheet or permission prompt is open; `next` and `prev` step at once, as they do from
-  the API. **Icon style** (per key, default *Plain*): *Tile* draws a key's emoji as a line icon on a rounded tile in the
+  the API. A macro can also decide what to do, see [Conditions in a macro](#conditions-in-a-macro). **Icon style** (per key, default *Plain*): *Tile* draws a key's emoji as a line icon on a rounded tile in the
   key's colour, white or near black, whichever reads on that colour, and keeps the key itself neutral. It is drawn by the
   phone from built-in icons, so it looks the same on every theme, language and computer, and needs no upload. It applies
   to one emoji that has a built-in line icon; text, other emoji, uploaded pictures and a program's own icon are shown as
@@ -1337,10 +1383,23 @@ Mute is the built-in key (`builtin:mute`), and a web address as the command open
 on and a tap switches it; with `on` or `off` as its arguments it only sets it. A rule can run it like any other key; it does so
 once, also with *while active*, and leaves the setting as it is afterwards.
 
-`builtin:phone-mic-power` (Windows) does the same for the **phone mic**: a tap starts or stops recording, `on` and `off` set
+`builtin:phone-mic-power` (Windows and Linux) does the same for the **phone mic**: a tap starts or stops recording, `on` and `off` set
 it. Off really ends the recording on the phone, so Android's microphone sign goes away, which `builtin:phone-mic` (mute)
 doesn't do. Add such a key to an **audio profile's actions** to switch the phone mic together with the outputs. The mic has
 to be set up once in Settings first.
+
+The **phone mic** (Settings › General › Phone mic, off by default) makes the phone's microphone one of the computer's, over
+adb (USB or Wi-Fi). The phone needs Android 11 or later. On Windows it plays into a virtual cable such as VB-CABLE, and apps pick the cable's other end. On Linux it needs
+PipeWire and no cable: while it is on, apps list a microphone called **PhoneBox Mic**. PhoneBox doesn't
+change your default microphone; pick PhoneBox Mic in the app, or in the system's sound settings to use it everywhere. On a
+computer without any other microphone the system may use it by itself. It goes away when the phone mic is turned off. macOS is not supported.
+
+**Use the phone's call filter** (off by default) records with the filter Android uses in calls, against noise and echo. How
+much it does depends on the phone, and the voice can sound quieter or thinner, so try both. With the Bluetooth headset
+option on, it is used anyway. Switching it off goes back to the default source; if you had set another one in
+Advanced › JSON (`phoneMic.source`), set it again there after a reload of the page. On Linux you can also put a noise filter of your own, such as RNNoise, behind the microphone
+with PipeWire's [filter chain](https://docs.pipewire.org/page_module_filter_chain.html): the node to capture from is called
+`phonebox_mic`.
 
 The arguments go to the program as they are and are not read by a shell, so a pipe or a `$(...)` belongs in a small
 script that the key runs. This one copies a region of the screen to the clipboard; it stops if the selection is cancelled
@@ -1365,6 +1424,39 @@ there is no one command to list. Recording is a start and a stop, so it needs a 
 (for example `gpu-screen-recorder` or `wf-recorder`); `hyprsunset` is a common night light, controlled with `hyprctl`; and
 silencing notifications is done with the client of your notification daemon (`swaync-client`, `dunstctl`, `makoctl`).
 Look up the command in that tool's own documentation and put it in a key the same way.
+
+## Saving the last seconds of a game or the screen
+
+A recorder that keeps the last seconds in memory can write them to a file when something good has just happened. PhoneBox
+doesn't record anything itself: you start the recorder, and a key on the phone tells it to save.
+
+**Windows, with the Xbox Game Bar.** Turn on its background recording in the Windows settings (*Gaming › Captures*, the
+option to record what happened). Then add a **Press keys** key in PhoneBox with `win+alt+g`, the Game Bar's own
+shortcut for the last 30 seconds. The length is set in the Game Bar. It records games and apps, but not the desktop or the
+File Explorer.
+
+**Linux, with [GPU Screen Recorder](https://git.dec05eba.com/gpu-screen-recorder/about/).** Start it in replay mode, for
+example with the last 30 seconds of the screen and the computer's sound, saved in an existing folder:
+
+```sh
+gpu-screen-recorder -w portal -c mp4 -f 60 -r 30 -a default_output -o "$HOME/Videos"
+```
+
+`-w portal` asks which screen to record. Then add a key that sends it the signal to save:
+
+| Key | Command | Arguments |
+|---|---|---|
+| Save the last seconds | `pkill` | `-SIGUSR1 -f ^gpu-screen-recorder` |
+| About the last 10 seconds | `pkill` | `-SIGRTMIN+1 -f ^gpu-screen-recorder` |
+
+The recorder goes on after a save. Write the arguments without quotation marks. The key does nothing while the
+recorder isn't running, and the phone doesn't tell you so. Wait a moment after starting the recorder: a signal that comes
+before it is ready ends it. For other lengths, see `man gpu-screen-recorder`.
+
+**OBS, on every system.** The **OBS replay buffer** widget starts and stops OBS's own replay buffer and saves it. In OBS,
+turn on the replay buffer (*Settings › Output*) and the WebSocket server (*Tools › WebSocket Server Settings*), then enter
+the address and password in PhoneBox's OBS settings and turn on *Allow OBS controls from the phone* in the widget's own
+options (off by default). See [Control Deck](CONTROL-DECK.md).
 
 ## Wake-on-LAN
 
@@ -1998,6 +2090,67 @@ for senders that cannot set headers). That key opens only the webhook endpoints,
 To show whether a GitHub Copilot CLI session is working or waiting for you (also from WSL2), see the
 [Copilot CLI guide](COPILOT-CLI.md).
 
+## Conditions in a macro
+
+A macro (**Settings › Shortcuts**, a key that runs a macro) can run some of its steps only when something is true:
+
+```
+if:mic
+keys:ctrl+shift+m
+else
+keys:playpause
+endif
+```
+
+In a call this key presses the mute keys of the call app; otherwise it pauses the music. The steps between `if:` and
+`endif` run when the condition holds, those after `else` when it does not. `else` can be left out, and an `if:` can stand
+inside another one. A `!` in front turns a condition around: `if:!muted`.
+
+| Condition | Holds when |
+|---|---|
+| `running:spotify` | a program with this process name runs (with or without `.exe`) |
+| `muted` | the computer's sound is muted |
+| `on:lamp` | the on / off key with this shortcut id is on |
+| `push:door` · `push:mode=night` | the pushed value is on · it holds this value |
+| `app-in-front:code` | the app in front has this in its name; several with a bar in between: `code\|obs64` |
+| `mic` · `mic:teams` | an app uses the microphone · an app with this in its name does |
+| `camera` · `camera:zoom` | the same for the camera |
+| `time:22:00-07:00` | it is between these times, also past midnight |
+| `obs-recording` | OBS records (**Settings › General › OBS** is on, and the recording is not paused) |
+
+The last five are read the same way as in [Rules](#rules), with the same limits: the app in front needs Accessibility on
+macOS, and on Linux `xdotool` under X11 or KDE Plasma under Wayland. What can't be read does not hold, so with a `!` it does.
+The microphone and the camera are watched only while a macro that asks for them is on an enabled page or run by a rule.
+What nothing has read yet is read once when the macro runs, which can hold it up for about 1.5 seconds.
+
+The app in front is looked up when the macro reaches the `if:`. Keys and text go to whatever window has the focus when
+their own step runs, so if you change windows in between they land there. Don't rely on `app-in-front:` alone to keep a
+password or other private text out of the wrong window.
+
+A wrong condition, or an `if:` without its `endif`, is refused when you save, with the number of the step.
+
+## Repeating steps in a macro
+
+```
+repeat:5
+keys:volumedown
+endrepeat
+```
+
+The steps between `repeat:` and `endrepeat` run that many times, from 1 to 50. An `if:` can stand inside a `repeat:`, and a
+`repeat:` inside an `if:`, but not one `repeat:` inside another, also not through a macro that a `shortcut:` step runs.
+
+- **Time:** a macro with a `repeat:` may run for 30 seconds, with its waits and the macros it calls; then it is stopped.
+- **Once at a time:** pressing its key again while it runs does nothing. Battery care tries again when
+  it needs it meanwhile, and so does a rule that has to switch it back off. A rule that would start it does not.
+- **Not in a `repeat:`:** keys and shortcuts that switch power, lock the computer or put it to sleep: the built-in ones,
+  battery care's two shortcuts, Win + L, and commands such as `shutdown` or `systemctl suspend`. PhoneBox can't look into
+  a script of your own, so don't repeat one that does this.
+
+PhoneBox versions before this one don't know `repeat:`: after going back to one, such a macro stops at that step.
+
+A mistake is refused when you save, with the number of the step.
+
 ## Rules
 
 With Discord connected, use `discord-joined` or `discord-left` to act when someone enters or leaves your voice channel.
@@ -2148,6 +2301,19 @@ to Wi-Fi. **Snooze for 15 minutes** hides the current reminder, and **Mute until
 panel until it is next plugged into the PC over USB. **Dismiss reminders after three seconds** closes each visible
 reminder once for that event.
 
+**Device batteries** shows a list by default. For a 2×2 gauge, choose **Layout › One device** and
+select a device or **This phone**. You can upload a **Device picture** (PNG, WebP or SVG, up to
+512 KB) to replace the symbol inside the gauge. The computer stores the picture and sends it to
+the paired panel for display. If the device stops reporting, the gauge shows a dash until it
+returns. Use separate widgets for several gauges.
+
+If the same model appears twice, the picker shows a short ID and the current percentage to help
+you choose. A cable and a wireless receiver can report separate readings for the same accessory.
+The gauge follows the one you choose. If that connection disappears, select the other one to
+switch. The device ID stays the same across restarts. If you move an exported page to another computer
+or reinstall without the original battery ID key, select the device again. Devices without a usable ID remain in the list. On macOS, a device identified only by its
+registry entry may need to be selected again after reconnecting or restarting the agent.
+
 **Device batteries** (Settings › General, Windows) can also show Corsair wireless headsets, mice and keyboards on
 the Device batteries widget. This is off by default: while it is on, PhoneBox asks their USB receiver, or the device
 on its cable, for the battery level and charging state. Nothing is changed on the device, and iCUE keeps working.
@@ -2163,6 +2329,9 @@ off by default). They answer on their own HID++ 2.0 collection: PhoneBox asks th
 cable, for the battery level and the charging state. Nothing is changed on the device, and G HUB keeps working. A
 mouse that reports only its battery voltage gets a level computed from it, the way the other open-source readers do.
 Headsets such as the G535 and the G733 report a voltage as well, so their level can differ a little from G HUB's.
+A gauge follows the model and device type reported for a Logitech receiver slot. Two units of the same model
+paired to that slot at different times can look identical. Devices on a receiver that report no model appear
+only in the list.
 
 VGN wireless mice (the Dragonfly 3 and F1 V5 families, the 3 MINI and the 3 RT+) can be shown there as well (a fourth
 switch in the same place, also off by default). Their 2.4 GHz dongle answers on a vendor HID collection: PhoneBox asks
@@ -2268,7 +2437,7 @@ Bytes are hexadecimal, offsets start at zero and unspecified bytes are zero.
   PhoneBox waits until Claude Code renews it. It is asked only while something reads Claude's quota: a widget that
   shows Claude, a pet that reacts to quotas, a Custom HTML widget, a quota rule that can match Claude, or a request
   for `/api/quotas` from the settings page or a script in the last 10 minutes (the panel's own requests count only for
-  what it shows). Coming back never asks sooner than the wait above allows.
+  what it shows). Coming back never asks sooner than the wait above allows, and neither does the **↻** on a Claude card.
 - **Codex quota and sessions** are read from local files in `~/.codex/sessions`. With the opt-in
   **Read live Codex quotas with the Codex CLI** setting (**Settings › General › AI quotas & CodexBar**, off by
   default), PhoneBox also queries `codex app-server` at the **Run these command-line tools every (minutes)** interval (3 to 60, default 3;

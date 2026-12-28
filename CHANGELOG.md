@@ -1,5 +1,40 @@
 # Changelog
 
+## 0.13.5 — 2026-12-27
+
+- **All apps: now on Windows too** ([#2582](https://github.com/ersinkoc/phonebox/pull/2582), thanks @kabelan-10): the apps of the Start menu with their icons, searched and opened from the phone.
+- **Lights: Philips Hue** ([#2554](https://github.com/ersinkoc/phonebox/issues/2554), [#2602](https://github.com/ersinkoc/phonebox/pull/2602), thanks @sammyyakk): connect one bridge with its button in Settings › Connections › Lights. Off by default. Not yet tried with a real bridge: please tell us how it goes.
+- **Lights: OpenRGB** ([#2607](https://github.com/ersinkoc/phonebox/issues/2607), [#2620](https://github.com/ersinkoc/phonebox/pull/2620), thanks @sammyyakk): the RGB devices of this computer on and off, and the profiles saved in OpenRGB 0.9 or newer. Off by default. Not yet tried with a real OpenRGB: please tell us how it goes.
+- **Lights: colors** ([#2625](https://github.com/ersinkoc/phonebox/pull/2625), thanks @sammyyakk): eight colors to tap, for Hue color lamps and OpenRGB devices, where the widget may control the lights.
+- **NAS: Proxmox VE** ([#2609](https://github.com/ersinkoc/phonebox/issues/2609), [#2611](https://github.com/ersinkoc/phonebox/pull/2611), thanks @sammyyakk): nodes, storages, virtual machines and containers of a server or cluster, read only. Not yet tried with a real server: please tell us how it goes.
+- **Device batteries: one device as a gauge** ([#2037](https://github.com/ersinkoc/phonebox/issues/2037), [#2598](https://github.com/ersinkoc/phonebox/pull/2598), thanks @metergames), with a picture of your own if you like.
+- **Phone microphone on Linux** ([#2612](https://github.com/ersinkoc/phonebox/issues/2612), [#2616](https://github.com/ersinkoc/phonebox/pull/2616), thanks @sammyyakk): meeting apps find it as **PhoneBox Mic**. Needs PipeWire, and a phone with Android 11 or later. On Windows and Linux, **Use the phone's call filter** ([#2626](https://github.com/ersinkoc/phonebox/pull/2626)) records with Android's own filter against noise and echo.
+- **Quotas: the Claude card says when its sign-in has ended** ([#1121](https://github.com/ersinkoc/phonebox/issues/1121), [#2605](https://github.com/ersinkoc/phonebox/pull/2605), thanks @Akram-Atassi), and has a ↻ to read again when its numbers are old.
+- **Settings search: a result goes to its setting** ([#2549](https://github.com/ersinkoc/phonebox/issues/2549), [#2629](https://github.com/ersinkoc/phonebox/pull/2629), thanks @metergames) and marks it for a moment.
+- **Task board: Linear** ([#2563](https://github.com/ersinkoc/phonebox/issues/2563), [#2603](https://github.com/ersinkoc/phonebox/pull/2603), thanks @sammyyakk): the open Linear issues assigned to you, read only. Off by default.
+- **Task board: tick Microsoft To Do tasks** ([#2283](https://github.com/ersinkoc/phonebox/issues/2283), [#2604](https://github.com/ersinkoc/phonebox/pull/2604), thanks @Sudeesh07), if you allow it in Settings; you then sign in again. A ↻ reads the tasks at once.
+- **Macros: repeat steps** ([#2588](https://github.com/ersinkoc/phonebox/issues/2588), [#2615](https://github.com/ersinkoc/phonebox/pull/2615), thanks @sammyyakk) with `repeat:5` … `endrepeat`, for at most 30 seconds.
+- **Chart: a title of your own** ([#2617](https://github.com/ersinkoc/phonebox/issues/2617), [#2623](https://github.com/ersinkoc/phonebox/pull/2623), thanks @tznOG and @departure05), to tell two disk charts apart.
+- **Rules: text you typed is shown as you typed it** ([#2622](https://github.com/ersinkoc/phonebox/pull/2622), thanks @tznOG), also when it looks like `{then}`.
+- **WorkBuddy: its own helper no longer shows as a busy session** ([#2596](https://github.com/ersinkoc/phonebox/pull/2596), thanks @elong365).
+- **Task board: a wait that Jira asks for is kept** ([#2628](https://github.com/ersinkoc/phonebox/pull/2628), thanks @sammyyakk), also when Jira is turned off and on in Settings.
+- **Docs**: the guide shows how to save the last seconds of a game or the screen with a key ([#2621](https://github.com/ersinkoc/phonebox/issues/2621), [#2627](https://github.com/ersinkoc/phonebox/pull/2627), thanks @sammyyakk).
+
+## 0.13.4 — 2026-12-27
+
+- **Update soon if others use your computer or can plug in a phone** ([#2613](https://github.com/ersinkoc/phonebox/pull/2613)): stricter checks of who opens a connection to the agent's local port and of phones that look like a Wi-Fi debugging connection. If the settings page doesn't load once, load it again. Wrong codes sent by others no longer end the pairing of your phone over Wi-Fi.
+- **Now playing: Sonos** ([#2555](https://github.com/ersinkoc/phonebox/issues/2555), [#2574](https://github.com/ersinkoc/phonebox/pull/2574), thanks @sammyyakk): what a Sonos speaker on your network plays, with cover and position, or a radio's station and song. Only shown, not controlled. Off by default; enter the speaker in Settings › Now playing. Not yet tried with a real speaker.
+- **Task board: Jira** ([#2562](https://github.com/ersinkoc/phonebox/issues/2562), [#2579](https://github.com/ersinkoc/phonebox/pull/2579), thanks @sammyyakk): the open Jira Cloud issues assigned to you, read only. Off by default; the token stays on the computer. See [docs/JIRA.md](docs/JIRA.md). Not yet tried with a real site.
+- **Synced lyrics: three more styles** ([#1945](https://github.com/ersinkoc/phonebox/issues/1945), [#1974](https://github.com/ersinkoc/phonebox/pull/1974), thanks @sammyyakk): Poster, Flash and Vinyl.
+- **Synced lyrics: words light up when they are sung** ([#2589](https://github.com/ersinkoc/phonebox/issues/2589), [#2601](https://github.com/ersinkoc/phonebox/pull/2601), thanks @sammyyakk), where your own `.lrc` file has the times of its words.
+- **Macros: more conditions for `if:`** ([#2588](https://github.com/ersinkoc/phonebox/issues/2588), [#2593](https://github.com/ersinkoc/phonebox/pull/2593), thanks @sammyyakk): the app in front, the microphone, the camera, the time and OBS recording, read as Rules read them. A mistake in a macro's `if:` is now named when you save. The guide has a section on conditions.
+- **Settings: the search finds single settings** ([#2549](https://github.com/ersinkoc/phonebox/issues/2549), [#2577](https://github.com/ersinkoc/phonebox/pull/2577), thanks @metergames) by the labels and headings inside each card, in your language.
+- **Exchange rates: a central bank you switch on shows its currency** ([#2606](https://github.com/ersinkoc/phonebox/issues/2606), [#2610](https://github.com/ersinkoc/phonebox/pull/2610), thanks @StolasBMR): RUB, ARS or COP no longer has to be added to the list as well.
+- **Translations: a corrected text shows everywhere** ([#2578](https://github.com/ersinkoc/phonebox/issues/2578), [#2587](https://github.com/ersinkoc/phonebox/pull/2587), thanks @tuandinh0801 and @heysosa18), also in widgets that write it only once.
+- **Lights: a change only goes to the light on the screen** ([#2584](https://github.com/ersinkoc/phonebox/issues/2584), [#2585](https://github.com/ersinkoc/phonebox/pull/2585), thanks @sammyyakk), not to one that took its place in Settings meanwhile. A phone gets only the lights its own pages show.
+- **Playback position: the slider keeps moving after you seek** ([#2597](https://github.com/ersinkoc/phonebox/pull/2597), thanks @metergames).
+- **WorkBuddy: today's card and the session count follow the edition filter** ([#2599](https://github.com/ersinkoc/phonebox/pull/2599), thanks @elong365).
+
 ## 0.13.3 — 2026-12-27
 
 - **Permission prompts: update if you answer them on the phone** ([#2594](https://github.com/ersinkoc/phonebox/pull/2594)). A card now holds a request of up to 12,000 characters instead of 3,000, with the command's other fields, such as a request to leave the sandbox. **Show more** opens the whole text. A longer request gets no card and is asked on the computer; Pi and Gentle Shell, which don't ask there, stop it and say why. With Copilot CLI, also copy the [script](docs/COPILOT-CLI.md#1-install-the-script) again, as PhoneBox doesn't update your copy: requests an older copy may have cut are asked in Copilot CLI.
