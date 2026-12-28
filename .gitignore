@@ -60,3 +60,65 @@ __pycache__/
 acp-sessions/
 !/.wrongstack/
 !/.wrongstack/project.json
+
+# ---------------------------------------------------------------------------
+# Local settings, credentials, certificates and runtime data
+# (never commit anything from here; examples/defaults stay tracked)
+# ---------------------------------------------------------------------------
+
+# Environment files
+.env
+.env.*
+!.env.example
+
+# PhoneBox agent local config and runtime files (copied from %APPDATA%\PhoneBox or ~/.config/PhoneBox)
+config.json
+config.json.*
+!config.default.*.json
+browsers.json
+browser-sessions.json
+computer-time.json
+wifi-adb-phones.json
+running-port
+last-port
+lan-cert.pfx
+
+# House Pulse games bridge local data (see extras/house-pulse-games-bridge/.gitignore)
+extras/**/config.json
+!extras/**/config.example.json
+extras/**/games.json
+!extras/**/games.example.json
+extras/**/stats.json
+extras/**/stats.json.tmp
+extras/**/bridge.log
+extras/**/bridge.err
+
+# Keys, certificates and signing material (Android TLS test fixtures stay tracked)
+*.pfx
+*.key
+*.p8
+*.pem
+*.mobileprovision
+*.provisionprofile
+!android/app/src/androidTest/assets/tls-test-*.pem
+android/key.properties
+android/signing.properties
+google-services.json
+GoogleService-Info.plist
+
+# Common credential/token files and databases
+*credential*.json
+*secret*.json
+auth.json
+tokens.json
+cookies*.json
+*.har
+*.sqlite
+*.sqlite3
+*.db
+
+# Personal editor/tool state
+.vscode/
+.idea/
+.pi/
+.opencode/
